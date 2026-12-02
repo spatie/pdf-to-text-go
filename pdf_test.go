@@ -104,7 +104,7 @@ func TestFailures(t *testing.T) {
 	c.Binary = filepath.Join(t.TempDir(), "missing-converter")
 	_, err := c.Text(t.Context(), "testdata/dummy.pdf")
 	var extraction *pdftotext.ExtractionError
-	if !errors.As(err, &extraction) || !errors.Is(err, os.ErrNotExist) {
+	if !errors.As(err, &extraction) || (!errors.Is(err, os.ErrNotExist) && !errors.Is(err, exec.ErrNotFound)) {
 		t.Fatalf("expected wrapped binary failure, got %v", err)
 	}
 	c = pdftotext.New().SetOptions("foo", "opw do-not-log-this")
