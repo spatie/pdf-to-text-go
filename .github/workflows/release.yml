@@ -30,6 +30,8 @@ jobs:
       - uses: actions/setup-go@v7
         with:
           go-version-file: go.mod
+      - name: Install pdftotext
+        run: sudo apt-get update && sudo apt-get install -y poppler-utils
       - name: Reject unconfigured templates
         run: test ! -f configure.py
       - name: Check release sequence

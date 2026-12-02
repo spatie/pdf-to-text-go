@@ -1,38 +1,60 @@
-# {{description}}
+# Extract text from a PDF
 
-[![Latest version](https://img.shields.io/github/v/release/{{owner}}/{{repository}}?style=flat-square)](https://github.com/{{owner}}/{{repository}}/releases)
-[![Tests](https://img.shields.io/github/actions/workflow/status/{{owner}}/{{repository}}/ci.yml?branch=main&style=flat-square)](https://github.com/{{owner}}/{{repository}}/actions/workflows/ci.yml)
-[![Go Reference](https://pkg.go.dev/badge/github.com/{{owner}}/{{repository}}.svg)](https://pkg.go.dev/github.com/{{owner}}/{{repository}})
+[![Latest version](https://img.shields.io/github/v/release/spatie/pdf-to-text-go?style=flat-square)](https://github.com/spatie/pdf-to-text-go/releases)
+[![Tests](https://img.shields.io/github/actions/workflow/status/spatie/pdf-to-text-go/ci.yml?branch=main&style=flat-square)](https://github.com/spatie/pdf-to-text-go/actions/workflows/ci.yml)
+[![Go Reference](https://pkg.go.dev/badge/github.com/spatie/pdf-to-text-go.svg)](https://pkg.go.dev/github.com/spatie/pdf-to-text-go)
 
-{{description}}
+This package extracts text from a PDF using the installed Poppler or Xpdf `pdftotext` program.
+
+```go
+text, err := pdftotext.GetText(context.Background(), "book.pdf")
+```
 
 ## Support us
 
-[<img src="https://spatie.be/github-ad-image/{{repository}}.jpg" alt="Support Spatie's open source work" width="419px" />](https://spatie.be/github-ad-click/{{repository}})
+[<img src="https://spatie.be/github-ad-image/pdf-to-text-go.jpg" alt="Support Spatie's open source work" width="419px" />](https://spatie.be/github-ad-click/pdf-to-text-go)
 
 We invest a lot of resources into creating [best in class open source packages](https://spatie.be/open-source). You can support us by [buying one of our paid products](https://spatie.be/open-source/support-us).
 
 We highly appreciate you sending us a postcard from your hometown, mentioning which of our package(s) you are using. You'll find our address on [our contact page](https://spatie.be/about-us). We publish all received postcards on [our virtual postcard wall](https://spatie.be/open-source/postcards).
 
+## Requirements
+
+Requires Go 1.27 or newer and the `pdftotext` binary. Check your installation with `which pdftotext` on Linux or macOS, or `where.exe pdftotext` on Windows.
+
+Install it with `apt-get install poppler-utils` on Ubuntu or Debian, `brew install poppler` on macOS, or `yum install poppler-utils` on RedHat, CentOS, Rocky Linux or Fedora. Windows users can install the [Xpdf command line tools](https://www.xpdfreader.com/download.html) or Poppler.
+
 ## Installation
 
-Requires Go 1.27 or newer. After the first release:
+You can install the package with Go:
 
 ```sh
-go get github.com/{{owner}}/{{repository}}@v0.1.0
+go get github.com/spatie/pdf-to-text-go@v0.1.0
 ```
-
-During development, use `go work init . ../{{repository}}` from a neighboring application instead of committing a local `replace` directive.
 
 ## Usage
 
-```go
-import "github.com/{{owner}}/{{repository}}"
+Extracting text from a PDF is easy:
 
-greeting := {{package_name}}.Greet("Freek")
+```go
+import (
+    "context"
+    "log"
+
+    pdftotext "github.com/spatie/pdf-to-text-go"
+)
+
+converter := pdftotext.New().SetOptions("layout", "r 96").AddOptions("f 1")
+text, err := converter.Text(context.Background(), "book.pdf")
+if err != nil {
+    log.Fatal(err)
+}
+log.Print(text)
 ```
 
-See the [documentation](https://spatie.be/docs/{{repository}}/v1/introduction).
+Or use `pdftotext.GetText(ctx, "book.pdf")` with the defaults. Set `converter.Binary` for a custom binary path, `converter.Timeout` for a timeout, or `converter.Configure` to customize the native `exec.Cmd` before it runs. No shell is involved.
+
+See the [documentation](https://spatie.be/docs/pdf-to-text-go/v1/introduction) for options, passwords, timeouts, process customization and errors. Documentation sources are also available in [docs](docs/introduction.md).
 
 ## Testing
 
@@ -55,7 +77,9 @@ Please review [our security policy](SECURITY.md) on how to report security vulne
 ## Credits
 
 - [Freek Van der Herten](https://github.com/freekmurze)
-- [All Contributors](https://github.com/{{owner}}/{{repository}}/graphs/contributors)
+- [Original PHP package](https://github.com/spatie/pdf-to-text)
+- [Rust reference port](https://github.com/spatie/pdf-to-text-rust)
+- [All Contributors](https://github.com/spatie/pdf-to-text-go/graphs/contributors)
 
 ## License
 

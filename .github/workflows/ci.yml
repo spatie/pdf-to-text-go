@@ -18,17 +18,21 @@ jobs:
         with:
           go-version: '1.27.x'
           cache: false
-      - uses: actions/setup-python@v7
-        with:
-          python-version: '3.11'
-      - name: Test template configuration
-        if: hashFiles('configure.py') != ''
-        run: python -m unittest discover -s tests -v
-      - name: Configure sample
-        if: hashFiles('configure.py') != ''
+      - name: Install pdftotext on Linux
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y poppler-utils
+      - name: Install pdftotext on macOS
+        if: runner.os == 'macOS'
+        run: brew install poppler
+      - name: Install pdftotext on Windows
+        if: runner.os == 'Windows'
+        shell: pwsh
         run: |
-          python configure.py --repository sample-go --package-name sample --description "A Go package by Spatie"
-          go mod tidy
+          choco install poppler --yes --no-progress
+          if ($LASTEXITCODE -ne 0) { throw 'Poppler installation failed' }
+          $binary = Get-ChildItem "$env:ChocolateyInstall\lib\poppler" -Filter pdftotext.exe -Recurse | Select-Object -First 1
+          if (-not $binary) { throw 'pdftotext.exe was not installed' }
+          $binary.DirectoryName | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
       - name: Verify module files
         shell: bash
         run: |
