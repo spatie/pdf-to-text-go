@@ -40,7 +40,7 @@ If you're on Windows you can download the [Xpdf command line tools](https://www.
 You can install the package with Go:
 
 ```sh
-go get github.com/spatie/pdf-to-text-go@v0.1.0
+go get github.com/spatie/pdf-to-text-go@v0.1.1
 ```
 
 The import path is `github.com/spatie/pdf-to-text-go` and the package name is `pdftotext`. No Laravel dependency or service registration is required.

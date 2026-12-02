@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.1.1
+
+- Remove a duplicate PDF fixture whose apostrophe-containing filename is not allowed in Go module archives. Apostrophes in input paths remain supported and tested using a runtime fixture.
+- Use this version instead of v0.1.0, which Go module proxies cannot download because of that filename. The original release tag is unchanged.
+
 ## v0.1.0
 
 - Initial Go port of `spatie/pdf-to-text` using Poppler or Xpdf.

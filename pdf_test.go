@@ -16,7 +16,7 @@ import (
 )
 
 func TestExtractText(t *testing.T) {
-	for _, name := range []string{"dummy.pdf", "dummy with spaces in its name.pdf", "dummy's_file.pdf"} {
+	for _, name := range []string{"dummy.pdf", "dummy with spaces in its name.pdf"} {
 		t.Run(name, func(t *testing.T) {
 			text, err := pdftotext.GetText(t.Context(), filepath.Join("testdata", name))
 			if err != nil || text != "This is a dummy PDF" {

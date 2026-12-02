@@ -49,6 +49,11 @@ jobs:
         run: |
           sha=$(git rev-parse HEAD)
           gh run list --workflow ci.yml --commit "$sha" --branch main --event push --json conclusion,status --jq '.[0] | select(.status == "completed" and .conclusion == "success")' | grep -q success
+      - name: Verify the public module archive before tagging
+        env:
+          GOPROXY: https://proxy.golang.org
+          GOWORK: 'off'
+        run: go -C "$RUNNER_TEMP" mod download "github.com/spatie/pdf-to-text-go@$(git rev-parse HEAD)"
       - name: Create release
         env:
           GH_TOKEN: ${{ github.token }}

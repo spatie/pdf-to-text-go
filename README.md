@@ -29,7 +29,7 @@ Install it with `apt-get install poppler-utils` on Ubuntu or Debian, `brew insta
 You can install the package with Go:
 
 ```sh
-go get github.com/spatie/pdf-to-text-go@v0.1.0
+go get github.com/spatie/pdf-to-text-go@v0.1.1
 ```
 
 ## Usage
