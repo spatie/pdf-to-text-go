@@ -8,17 +8,18 @@ weight: 3
 Extracting text from a PDF is easy:
 
 ```go
-converter := pdftotext.New()
-text, err := converter.Text(ctx, "book.pdf")
+func readPDF(ctx context.Context) (string, error) {
+    return pdftotext.New().Text(ctx, "book.pdf")
+}
 ```
 
 Or easier:
 
 ```go
-text, err := pdftotext.GetText(ctx, "book.pdf")
+return pdftotext.GetText(ctx, "book.pdf")
 ```
 
-Examples use `pdftotext "github.com/spatie/pdf-to-text-go"`. Pass a `context.Context` as `ctx`, for example `context.Background()` in a command or the request context in a server. Always check the returned error before using the text.
+Import `context` and `pdftotext "github.com/spatie/pdf-to-text-go"`. The extraction examples belong inside a function returning `(string, error)`. Pass the caller's context and let it handle any error before using the text.
 
 ## Choose a binary
 
@@ -29,7 +30,7 @@ If the binary is located elsewhere, set its path:
 ```go
 converter := pdftotext.New()
 converter.Binary = "/custom/path/to/pdftotext"
-text, err := converter.Text(ctx, "book.pdf")
+return converter.Text(ctx, "book.pdf")
 ```
 
 The binary can also be a command name such as `pdftotext`. Paths containing spaces work without shell quotes. Explicit binary paths are checked when the command runs. Automatic discovery also happens at extraction time, not construction time.
@@ -39,7 +40,7 @@ The binary can also be a command name such as `pdftotext`. Paths containing spac
 Sometimes you may want to use [pdftotext options](https://linux.die.net/man/1/pdftotext). To do so, use `SetOptions`:
 
 ```go
-text, err := pdftotext.New().
+return pdftotext.New().
     SetOptions("layout", "r 96").
     Text(ctx, "table.pdf")
 ```
@@ -49,7 +50,7 @@ A leading hyphen is optional. Each option is trimmed like PHP's `trim` and split
 For a password-protected PDF:
 
 ```go
-text, err := pdftotext.New().
+return pdftotext.New().
     SetOptions("opw myP1$$Word").
     Text(ctx, "book.pdf")
 ```
@@ -61,9 +62,8 @@ Successive calls to `SetOptions` overwrite options passed in during previous cal
 If you need to make multiple calls to add options, for example to pass default options when creating the converter and context-specific options elsewhere, use `AddOptions`:
 
 ```go
-converter := pdftotext.New().SetOptions("layout", "r 96")
-converter.AddOptions("f 1", "l 1")
-text, err := converter.Text(ctx, "table.pdf")
+return pdftotext.New().SetOptions("layout", "r 96").
+    AddOptions("f 1", "l 1").Text(ctx, "table.pdf")
 ```
 
 ## Timeouts and process customization
@@ -80,7 +80,7 @@ converter.Configure = func(cmd *exec.Cmd) error {
     cmd.Env = append(cmd.Environ(), "LC_ALL=C")
     return nil
 }
-text, err := converter.Text(ctx, "book.pdf")
+return converter.Text(ctx, "book.pdf")
 ```
 
 Import `os/exec` and `time` for this example. The input is checked as a readable regular file and made absolute before the callback runs, so a working-directory change does not break relative input paths. Filenames beginning with a hyphen cannot become options. No shell is used.

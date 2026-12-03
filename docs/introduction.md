@@ -6,8 +6,12 @@ weight: 1
 This package extracts text from a PDF.
 
 ```go
-text, err := pdftotext.GetText(context.Background(), "book.pdf")
+func readPDF(ctx context.Context) (string, error) {
+    return pdftotext.GetText(ctx, "book.pdf")
+}
 ```
+
+Import `context` and `pdftotext "github.com/spatie/pdf-to-text-go"`. The function returns both the text and any extraction error to its caller.
 
 Behind the scenes this package uses the installed Poppler or Xpdf `pdftotext` binary. It does not parse PDFs itself and has no Go module dependencies.
 

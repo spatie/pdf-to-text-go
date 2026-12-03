@@ -7,7 +7,9 @@
 This package extracts text from a PDF using the installed Poppler or Xpdf `pdftotext` program.
 
 ```go
-text, err := pdftotext.GetText(context.Background(), "book.pdf")
+func readPDF(ctx context.Context) (string, error) {
+    return pdftotext.GetText(ctx, "book.pdf")
+}
 ```
 
 ## Support us
@@ -44,12 +46,16 @@ import (
     pdftotext "github.com/spatie/pdf-to-text-go"
 )
 
-converter := pdftotext.New().SetOptions("layout", "r 96").AddOptions("f 1")
-text, err := converter.Text(context.Background(), "book.pdf")
-if err != nil {
-    log.Fatal(err)
+func printPDF(ctx context.Context) error {
+    text, err := pdftotext.New().
+        SetOptions("layout", "r 96").AddOptions("f 1").
+        Text(ctx, "book.pdf")
+    if err != nil {
+        return err
+    }
+    log.Print(text)
+    return nil
 }
-log.Print(text)
 ```
 
 Or use `pdftotext.GetText(ctx, "book.pdf")` with the defaults. Set `converter.Binary` for a custom binary path, `converter.Timeout` for a timeout, or `converter.Configure` to customize the native `exec.Cmd` before it runs. No shell is involved.
