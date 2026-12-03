@@ -58,7 +58,15 @@ func printPDF(ctx context.Context) error {
 }
 ```
 
-Or use `pdftotext.GetText(ctx, "book.pdf")` with the defaults. Set `converter.Binary` for a custom binary path, `converter.Timeout` for a timeout, or `converter.Configure` to customize the native `exec.Cmd` before it runs. No shell is involved.
+Or easier:
+
+```go
+func readPDF(ctx context.Context) (string, error) {
+    return pdftotext.GetText(ctx, "book.pdf")
+}
+```
+
+Set `converter.Binary` if `pdftotext` is installed at a custom path. Successive calls to `SetOptions` overwrite previous options. Use `AddOptions` to add options instead.
 
 See the [documentation](https://spatie.be/docs/pdf-to-text-go/v1/introduction) for options, passwords, timeouts, process customization and errors. Documentation sources are also available in [docs](docs/introduction.md).
 
